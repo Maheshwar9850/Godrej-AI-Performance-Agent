@@ -1,0 +1,53 @@
+============================================================
+  GODREJ AI SITE PERFORMANCE AGENT - SUBMISSION INFO
+============================================================
+
+Candidate Name   : [Your Full Name Here]
+Email            : [Your Email Here]
+Contact          : [Your Phone Here]
+
+------------------------------------------------------------
+  GITHUB REPOSITORY (Full Source Code + Outputs)
+------------------------------------------------------------
+
+  https://github.com/YourUsername/Godrej-AI-Performance-Agent
+
+  (All generated output files are pre-uploaded to the
+   /output and /reports folders in the repository)
+
+------------------------------------------------------------
+  HOW TO RUN THIS PROJECT
+------------------------------------------------------------
+
+  Step 1: Install dependencies
+          pip install -r requirements.txt
+
+  Step 2: Run the AI pipeline
+          python main.py
+
+          (When prompted, type: approve  and press Enter)
+
+  Step 3: Launch the dashboard
+          streamlit run dashboard/app.py
+
+------------------------------------------------------------
+  WHERE TO FIND EACH DELIVERABLE
+------------------------------------------------------------
+
+  Working Solution       -> main.py + src/ folder
+  Generated Outputs      -> output/site_performance_reports.xlsx
+                           reports/month_end_summary.pdf
+                           reports/leadership_summary.md
+  Process Note           -> README.md (bottom section)
+  Architecture Note      -> docs/Architecture_Slide.html
+                           (open in any browser)
+  Dashboard              -> streamlit run dashboard/app.py
+
+------------------------------------------------------------
+  TOOLS USED
+------------------------------------------------------------
+
+  Python 3.13, LangGraph, LangChain, Google Gemini 1.5,
+  Pandas, Pydantic, Streamlit, Plotly, Pytest
+
+============================================================

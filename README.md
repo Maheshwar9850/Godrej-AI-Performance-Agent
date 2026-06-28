@@ -110,3 +110,70 @@ This project relies on several key external libraries (listed in `requirements.t
 - `streamlit` and `plotly` for the interactive dashboard and visualizations.
 - `pydantic` for strict typing and enterprise-grade state management.
 - `pytest` for automated unit testing.
+
+---
+
+## 🛠️ Tools Used
+
+| Tool | Purpose |
+|---|---|
+| **Python 3.13** | Core programming language |
+| **Pandas / NumPy** | Deterministic data ingestion, cleaning, KPI calculations |
+| **LangGraph** | Multi-agent agentic workflow orchestration (StateGraph) |
+| **LangChain** | Prompt templates for LLM interaction |
+| **Google Gemini 1.5 Flash** | AI narrative synthesis, email drafting (never used for math) |
+| **Pydantic** | Typed state schema for enterprise-grade data validation |
+| **Streamlit + Plotly** | Interactive leadership dashboard |
+| **Pytest** | Automated unit testing of business rules and data cleaning |
+| **OpenPyXL** | Multi-sheet Excel report generation |
+
+---
+
+## 📋 Business Rules Applied
+
+All 11 business rules from the assignment brief are implemented in `src/business_rules/engine.py`:
+
+| Area | Rule |
+|---|---|
+| Sales | Booking value < 80% of AOP → flag Sales risk |
+| Sales | 1BHK / 2BHK / 3BHK product mix vs target → flag shortfall |
+| Collections | Collections < 85% of target → flag Collections risk |
+| Collections | Customer overdue > 30 days → mark as collection priority |
+| Collections | Milestone achieved but collection not received → flag cash-flow leakage |
+| Construction | Milestone delayed > 15 days → flag Construction risk |
+| Construction | Delay reason missing for delayed milestone → add to Clarification Required |
+| Cost | Construction cost exceeds target by > 10% → flag cost overrun |
+| Cash Flow | Net cash flow = collections inflow − construction outflow − other costs |
+| Escalation | Same project has Sales risk + Collections/Construction risk → cross-functional escalation |
+| Data Quality | Project/tower/unit/customer/milestone mismatches across files → flagged, not ignored |
+
+---
+
+## 📤 All Expected Outputs
+
+All 7 required outputs are generated automatically by running `python main.py`:
+
+| # | Output | File Location | Format |
+|---|---|---|---|
+| 1 | Cash Flow Report | `output/site_performance_reports.xlsx` → Sheet: *Cash Flow* | Excel |
+| 2 | Progress Update | `output/site_performance_reports.xlsx` → Sheet: *Progress Update* | Excel |
+| 3 | Escalation Summary | `output/site_performance_reports.xlsx` → Sheet: *Risk Register* | Excel |
+| 4 | Owner-wise Action Plan | `output/site_performance_reports.xlsx` → Sheet: *Owner Actions* | Excel |
+| 5 | Draft Communications | `output/site_performance_reports.xlsx` → Sheet: *Communications* | Excel |
+| 6 | Missing Input / Data Quality Report | `output/site_performance_reports.xlsx` → Sheet: *Master Data* | Excel |
+| 7 | Month-End Site Performance Report | `reports/month_end_summary.pdf` + `reports/leadership_summary.md` | PDF + Markdown |
+
+---
+
+## 🧪 Running Tests
+
+```bash
+pytest tests/
+```
+All 5 unit tests covering business rule logic and data cleaning pass successfully.
+
+---
+
+## 🏗️ Architecture Note
+
+Open `docs/Architecture_Slide.html` in any browser to view the 1-slide architecture presentation showing the complete LangGraph execution flow, data ingestion, AI usage points, and human review gates.

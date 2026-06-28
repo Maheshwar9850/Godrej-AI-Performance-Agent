@@ -11,15 +11,15 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             background-color: #f3f4f6;
         }
         .slide {
             background-color: white;
-            width: 1200px;
-            height: 675px;
+            width: 1280px;
+            min-height: 720px;
             padding: 40px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             border-radius: 12px;
             display: flex;
             flex-direction: column;
@@ -29,87 +29,187 @@
             color: #1f2937;
             text-align: center;
             margin-top: 0;
-            margin-bottom: 30px;
-            font-size: 32px;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 15px;
+            margin-bottom: 6px;
+            font-size: 28px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 14px;
+        }
+        .tagline {
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
         .content {
             display: flex;
             gap: 30px;
             height: 100%;
         }
-        .column {
+        /* LEFT: key pillars */
+        .column-left {
             flex: 1;
             display: flex;
             flex-direction: column;
+            gap: 14px;
         }
-        .text-content {
-            font-size: 16px;
+        .pillar {
+            border-left: 4px solid #2563eb;
+            background: #f0f4ff;
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+        .pillar h3 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #1d4ed8;
+        }
+        .pillar p {
+            margin: 0;
+            font-size: 12.5px;
             color: #374151;
-            line-height: 1.6;
+            line-height: 1.5;
         }
-        .text-content h3 {
-            color: #111827;
-            margin-bottom: 10px;
-            font-size: 20px;
+        /* RIGHT: mermaid diagram */
+        .column-right {
+            flex: 1.6;
+            display: flex;
+            flex-direction: column;
         }
-        .mermaid {
+        .diagram-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .mermaid-wrap {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 15px;
+            border-radius: 10px;
+            padding: 16px;
             flex-grow: 1;
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 500px;
         }
-        ul {
-            margin-top: 0;
-            padding-left: 20px;
+        .mermaid {
+            width: 100%;
         }
-        li {
-            margin-bottom: 8px;
+        /* footer badges */
+        .footer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-    <script>mermaid.initialize({startOnLoad:true});</script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: { curve: 'basis', useMaxWidth: true }
+        });
+    </script>
 </head>
 <body>
     <div class="slide">
-        <h1>AI Site Performance Agent - Architecture Note</h1>
+        <h1>AI Site Performance Agent — Architecture Note</h1>
+        <p class="tagline">Godrej Properties · Month-End Business Automation · LangGraph + Gemini + Pandas</p>
+
         <div class="content">
-            <div class="column">
-                <div class="text-content">
-                    <h3>Process Flow & AI Usage</h3>
-                    <ul>
-                        <li><strong>Ingestion:</strong> Reads Excel files deterministically via Pandas. No AI hallucination on numbers.</li>
-                        <li><strong>Validation & KPI Service:</strong> Cleans data and calculates target/actuals (sales, collections, cash flow).</li>
-                        <li><strong>Rule Engine:</strong> Applies business rules (e.g., < 80% AOP) to flag risks and identify cross-functional escalations.</li>
-                        <li><strong>Multi-Agent Workflow (LangGraph):</strong> Routes clean data to Gemini LLM for insight generation and draft emails.</li>
-                        <li><strong>Outputs:</strong> Generates multi-format reporting (Excel, PDF, Dashboard) and tracks missing human-in-the-loop data.</li>
-                    </ul>
-                    <h3>Why this approach?</h3>
-                    <ul>
-                        <li>Calculation-heavy tasks are handled by deterministic Python code.</li>
-                        <li>AI only handles narrative, synthesis, and text/email generation.</li>
-                        <li>Modular design ensures reusability and robustness against messy data.</li>
-                    </ul>
+            <!-- LEFT PANEL -->
+            <div class="column-left">
+                <div class="pillar">
+                    <h3>📥 Data Ingestion</h3>
+                    <p>Reads all Excel files from the <code>input/</code> directory via Pandas. Cleans whitespace, formats dates/currencies, and links Sales, Collections, Construction &amp; AOP datasets into a typed Master Dataframe.</p>
+                </div>
+                <div class="pillar">
+                    <h3>⚙️ Business Rule Engine</h3>
+                    <p>Applies configurable rules deterministically: flags sales &lt;80% AOP, construction delays &gt;30 days, overdue collections, and cost overruns. All math is handled by Pandas — never delegated to the LLM.</p>
+                </div>
+                <div class="pillar">
+                    <h3>🤖 LangGraph Multi-Agent Workflow</h3>
+                    <p>9-node typed StateGraph orchestrates: <strong>data_validation → business_rule → risk_detection → cash_flow → data_quality</strong>. Conditional routing handles the Human-in-the-Loop (HITL) approval gate.</p>
+                </div>
+                <div class="pillar">
+                    <h3>🛑 Human-in-the-Loop (HITL)</h3>
+                    <p>When HIGH-severity validation issues are detected, the pipeline pauses execution and prompts the operator for CLI approval before proceeding to AI narrative generation. Prevents bad data from reaching leadership.</p>
+                </div>
+                <div class="pillar">
+                    <h3>✨ Gemini LLM — Narrative Only</h3>
+                    <p>Google Gemini 1.5 Flash synthesises leadership summaries, risk insight explanations, and owner-wise draft communications. Used exclusively for language — never for calculations.</p>
+                </div>
+                <div class="pillar">
+                    <h3>📊 Multi-Format Outputs</h3>
+                    <p>report_generator_agent writes: Master Excel workbook (5 sheets), polished PDF, Markdown summary, architecture docs, and feeds the live Streamlit dashboard.</p>
                 </div>
             </div>
-            <div class="column" style="flex: 1.5;">
-                <div class="mermaid">
-                    flowchart TD
-                        Input["Excel Inputs (Data)"] --> Ingestion["Pandas Ingestion"]
-                        Ingestion --> Validation["Quality Validation"]
-                        Validation --> KPIs["KPI Calculations"]
-                        KPIs --> Rules["Business Rule Engine"]
-                        Rules --> Graph["LangGraph Workflow"]
-                        Graph --> Gemini["Gemini API (Narrative)"]
-                        Graph --> Reports["Excel / PDF / Markdown"]
-                        Reports --> Dashboard["Streamlit App"]
+
+            <!-- RIGHT PANEL: Full Accurate Diagram -->
+            <div class="column-right">
+                <div class="diagram-label">Complete LangGraph Execution Flow</div>
+                <div class="mermaid-wrap">
+                    <div class="mermaid">
+flowchart TD
+    subgraph Input["📁 Data Layer"]
+        A[("Excel Files\n(Sales, Collections,\nConstruction, AOP)")] --> B["Pandas Ingestion\n& Cleaning"]
+        B --> C["Master Dataframe\nLinking"]
+    end
+
+    subgraph Agents["🤖 LangGraph Agent Nodes"]
+        C --> D["data_validation_agent\nValidate & Prepare"]
+        D --> E["business_rule_agent\nApply KPI Rules"]
+        E --> F["risk_detection_agent\nScore & Rank Risks"]
+        F --> G["cash_flow_agent\nCalculate Net Flow"]
+        G --> H{"data_quality_agent\nHITL Check"}
+
+        H -- "Clean Data\n(No Review Needed)" --> I["leadership_summary_agent\nGemini Narrative"]
+        H -- "HIGH Severity Issues\n⏸ Pause for Approval" --> K["⛔ Human CLI Approval\nType 'approve' to proceed"]
+        K --> J["report_generator_agent\nGenerate All Outputs"]
+
+        I --> L["email_generator_agent\nGemini Draft Emails"]
+        L --> M["owner_action_agent\nAssign Action Plans"]
+        M --> J
+    end
+
+    subgraph Output["📊 Output Layer"]
+        J --> N["📗 Master Excel\n(5 Sheets)"]
+        J --> O["📄 Polished PDF"]
+        J --> P["📝 Markdown Summary"]
+        J --> Q["📐 Architecture Docs"]
+        N & O & P --> R["📱 Streamlit Dashboard"]
+    end
+                    </div>
                 </div>
             </div>
+        </div>
+
+        <!-- FOOTER BADGES -->
+        <div class="footer">
+            <span class="badge">Python 3.13</span>
+            <span class="badge">LangGraph</span>
+            <span class="badge">LangChain</span>
+            <span class="badge">Google Gemini 1.5</span>
+            <span class="badge">Pandas</span>
+            <span class="badge">Pydantic</span>
+            <span class="badge">Streamlit</span>
+            <span class="badge">Pytest</span>
         </div>
     </div>
 </body>
